@@ -140,4 +140,7 @@ def carbon_calc():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # Use PORT provided by host (Render/Heroku). Default to 5000 locally.
+    port = int(os.environ.get("PORT", 5000))
+    # Never run debug=True in production
+    app.run(host="0.0.0.0", port=port, debug=False)
